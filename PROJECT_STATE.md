@@ -1,0 +1,40 @@
+# PROJECT STATE — gvcnet-site
+Line of work: Negocio propio · Last updated: 2026-12-02
+
+## Where we are
+Sitio construido en `site/` (HTML/CSS/JS estático, sin framework): 2 páginas (index, contacto), logo real de GVCNET v3 (`site/assets/img/logo-gvcnet.png`, horizontal, fondo transparente, azul marino + azul brillante), tema claro (fondo blanco, texto azul marino oscuro, acentos azules) — ver Decisions log, reemplaza al tema oscuro negro/plata de la v1-v2. Probado en navegador (desktop + mobile) con servidor local (`python3 -m http.server`) — sin errores de consola. Encontrado y corregido un bug propio de esta versión: el panel de menú móvil quedaba contenido dentro del `<header>` (por `backdrop-filter`) en vez de cubrir toda la pantalla — mismo patrón de bug que ya se había visto y corregido en gvcweb-site; se resolvió sacando `<nav class="nav-mobile">` fuera del `<header>` en ambas páginas. Formulario de contacto probado: bloquea el envío con campos vacíos (atributo `required`, sin `novalidate`). Pendiente: que Javier revise el resultado visual, y luego decidir hosting/dominio.
+
+## Done
+- 2026-12-02: project created.
+- 2026-12-02: revisión de cerebrocreations.com (home, AI Solutions, About, Work) — referencia guardada verbatim en assets/.
+- 2026-12-02: confirmados con Javier los 3 casos de uso para el sitio (SANSUI, DLG Moto Art, Villalobos Aduanal) — ver assets/2026-12-02_casos_confirmados_v1.md. Javier decidió explícitamente no crear proyecto aparte para el app de DLG Moto Art (órdenes de servicio/garantías, no registrado en ningún otro proyecto) — queda documentado solo aquí.
+- 2026-12-02: confirmada estructura final (servicios: los 4 propuestos + contenido automatizado; contacto solo por correo info@gvcnet.mx; sin página "Nosotros"; sin bloque de precios/"cómo trabajamos", solo CTA a llamada) y copy final — guardado en `assets/2026-12-02_copy_final_v1.md`.
+- 2026-12-02: logo v1 recibido de Javier (150×150px, cuadrado) y guardado en `assets/img/logo-gvcnet-v1-original-150px.png`. Nota: resolución baja para usos grandes.
+- 2026-12-02: construidas las 2 páginas (`site/index.html`, `site/contacto.html`), `site/css/styles.css` (paleta negro/plata/cromado inspirada en el logo) y `site/js/main.js` (menú móvil).
+- 2026-12-02: probado en navegador (desktop + mobile emulado), sin errores de consola. Corregido bug de panel móvil contenido dentro del header (ver "Where we are").
+- 2026-12-02: probé un rediseño del logo en verde neón (SVG) a pedido de Javier ("dale contraste con otros colores") — Javier lo rechazó ("no me gusta deja el logo con los mismos colores"). Decisión original: no volver a proponer paletas de color distintas al negro/plata para el logo salvo que Javier lo pida de nuevo explícitamente. **Nota: esta decisión fue superada el mismo día cuando Javier mandó el logo v3 en azul/plata y pidió usar esos colores — ver entradas siguientes.**
+- 2026-12-02: Javier mandó logo v2 (1254×1254px, wordmark horizontal "gvc·net" con esfera conectora, acabado metálico negro/plata más detallado) — mucho mejor resolución que v1. Guardado el original en `assets/img/logo-gvcnet-v2-original.webp`. Procesado (recortado al contenido + fondo hecho transparente vía script Python/PIL, sacando el padding negro y aplicando alpha por brillo) en `assets/img/logo-gvcnet-v2-recortado-transparente.png` — verificado visualmente sobre fondo negro, azul oscuro y blanco antes de usarlo. Reemplazó al logo v1 en `site/assets/img/logo-gvcnet.png`. Ajustado el header (`site/css/styles.css`, `.brand`): ya no hay `<span>GVCNET</span>` junto al logo (el logo ya incluye el wordmark desde v2), y el `<img>` ya no se fuerza a 36×36 cuadrado sino a `height: 34px; width: auto`.
+- 2026-12-02: Javier mandó logo v3 (1774×887px, mismo wordmark "gvc·net" pero en azul marino metálico + esfera conectora en azul brillante, ya con fondo transparente de origen) y pidió explícitamente usar esos colores (azul/plata) en el sitio — **esto reemplaza la decisión anterior de no tocar la paleta de color**: la decisión de "no proponer paletas distintas al negro/plata salvo que Javier lo pida" seguía vigente para cuando YO proponía colores; cuando Javier mismo trae un logo con otra paleta y pide usarla, aplica sin pedir permiso de nuevo. Guardado el original en `assets/img/logo-gvcnet-v3-original.webp`, recortado en `assets/img/logo-gvcnet-v3-recortado.png` (ya traía transparencia, solo se quitó el padding). Reemplazó al logo v2 en `site/assets/img/logo-gvcnet.png`.
+- 2026-12-02: rediseñada toda la paleta de `site/css/styles.css` para combinar con el logo v3: variables `--blue-1/--blue-2/--blue-3` (antes `--silver-1/2/3`) en tonos azul brillante → azul marino. Después de verlo, Javier pidió además quitar el fondo oscuro ("no convence el fondo negro"); preguntado por la dirección, eligió tema **claro**: fondo blanco (`--bg: #ffffff`, `--bg-alt`/`--card` gris muy claro), texto azul marino oscuro (`--text: #0b1726`), botones y acentos en gradiente azul (`--blue-1` a `--blue-2`). Se ajustaron también los inputs del formulario de contacto (antes fondo casi negro, ahora gris claro) para mantener contraste legible. Probado de nuevo en navegador (desktop + mobile, menú móvil) tras el cambio de tema — sin errores de consola.
+- 2026-12-02: Javier pidió agregar "líneas en color como el logo naranja de Claude" para más contraste. Aclarado con Javier que el naranja de Claude (#D97757) es marca de Anthropic y no se debe usar literal en un sitio de GVCNET (riesgo de parecer afiliado); se usó en su lugar un naranja/coral propio (`--accent: #ff7a45`, `--accent-2: #ffb347`, no es el hex de Anthropic) como acento de líneas: línea corta debajo del eyebrow del hero, línea debajo de cada `h2` de sección (`::after`), y borde superior naranja en las tarjetas de servicio (`.service-card`). Las tarjetas de casos (`.case-card`) llevan un borde izquierdo azul (`--blue-2`) para diferenciarlas visualmente de los servicios. Probado en navegador — sin errores de consola.
+- 2026-12-02: Javier pidió agrandar el logo del header → `height` de `.brand img` subido de 34px a 52px en `site/css/styles.css` (el header mantiene 72px de alto, sigue cabiendo bien).
+- 2026-12-02: Javier pidió poner "algo adentro" de los cuadros azules de Servicios (antes `<div class="icon"></div>` vacíos, puramente decorativos). Se agregó un ícono SVG inline distinto por servicio en `site/index.html` (chat para agentes web, enlace para integración, flecha circular para automatización, sliders para soluciones a medida, calendario para contenido automatizado), en blanco, y se centraron con flexbox en `.service-card .icon` (`site/css/styles.css`). Probado en navegador — sin errores de consola.
+
+## In progress
+- Revisión visual final de Javier antes de decidir hosting/dominio.
+
+## Next steps
+1. Javier revisa el sitio (abrir `site/index.html` o correr `python3 -m http.server` en `site/`) y da el visto bueno o pide ajustes.
+2. Decidir hosting (GitHub Pages, igual que gvcweb-site/villalobos-site, u otro) y configurar repo privado en GitHub + push, igual que los demás proyectos.
+3. Si se necesita el logo en mayor resolución, pedirlo y reemplazar el actual.
+
+## Open bugs
+- none known (el bug de menú móvil encontrado durante las pruebas de esta sesión ya se corrigió — ver "Done").
+
+## Security gates
+- `.env*` ignored: ☑ (en `.gitignore`, aunque este proyecto no tiene secretos) · private remote: ☐ (pendiente crear/conectar repo) · first commit reviewed (staged list + secret sweep): ☐ (pendiente, aún no se ha hecho commit)
+
+## Decisions log
+Format: "Chose X over Y because Z. Do not switch to Y unless [condition]."
+- Chose sitio estático (sin framework) over Next.js/otro framework because gvcweb-site ya identificó bugs de hydration con Next.js y Javier prefiere simplicidad. Do not switch unless el sitio necesita backend/dinamismo real.
+- Chose "negocio propio" over "Cerebro Creations (joint)" because Javier confirmó explícitamente que gvcnet.mx es su marca propia, aunque colabore con su hermano en contenido/referencia.
