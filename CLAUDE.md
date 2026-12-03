@@ -15,7 +15,10 @@ Sitio estático (HTML/CSS/JS), sin build ni framework — mismo enfoque que gvcw
 - Secrets only in `.env` (every `.env*` gitignored; `.env.template` holds placeholders only).
 
 ## How to run
-Nada que correr aún — sitio estático, se abre `index.html` directo o con un servidor local simple cuando exista.
+El sitio vive en `docs/` (así lo requiere GitHub Pages para servir desde una subcarpeta). Abrir `docs/index.html` directamente, o para desarrollo local: `cd docs && python3 -m http.server 8744` y abrir `http://localhost:8744`.
+
+## Publicación
+Publicado con GitHub Pages desde el repo `jcansecov/gvcnet-site` (repo público — ver Decisions log en PROJECT_STATE.md), rama `main`, carpeta `/docs`. Dominio personalizado vía `docs/CNAME` (`gvcnet.mx`) + registros DNS apuntando a GitHub Pages.
 
 ## Do NOT
 - No mezclar contenido/servicios que no sean de IA (ese catálogo pertenece a gvcweb.mx, no a gvcnet.mx).

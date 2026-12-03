@@ -20,21 +20,27 @@ Sitio construido en `site/` (HTML/CSS/JS estático, sin framework): 2 páginas (
 - 2026-12-02: Javier pidió agrandar el logo del header → `height` de `.brand img` subido de 34px a 52px en `site/css/styles.css` (el header mantiene 72px de alto, sigue cabiendo bien).
 - 2026-12-02: Javier pidió poner "algo adentro" de los cuadros azules de Servicios (antes `<div class="icon"></div>` vacíos, puramente decorativos). Se agregó un ícono SVG inline distinto por servicio en `site/index.html` (chat para agentes web, enlace para integración, flecha circular para automatización, sliders para soluciones a medida, calendario para contenido automatizado), en blanco, y se centraron con flexbox en `.service-card .icon` (`site/css/styles.css`). Probado en navegador — sin errores de consola.
 
+- 2026-12-02: Javier revisó el sitio visualmente y dio el visto bueno ("se ve bien"). Primer commit creado tras revisar la lista de archivos staged (17 archivos, todos texto/código/imágenes del logo) y un barrido de secretos (sin coincidencias reales). Javier creó el repo vacío en github.com (`jcansecov/gvcnet-site`, público — ver Decisions log) vía la web (no se usó `gh` CLI: se buscó a fondo en esta Mac — PATH, Homebrew, Spotlight — y no está instalado, solo GitHub Desktop.app). Conectado el remoto por SSH (misma llave ya autorizada que usa gvcweb-site) y hecho push de `main` — ya está en https://github.com/jcansecov/gvcnet-site.
+
+- 2026-12-02: Javier confirmó que se publica igual que gvcweb.mx (GitHub Pages). Renombrada `site/` → `docs/` (`git mv`, historia preservada), agregado `docs/CNAME` con `gvcnet.mx`. Probado que `docs/index.html` sigue sirviendo bien (servidor local) antes de commitear.
+
 ## In progress
-- Revisión visual final de Javier antes de decidir hosting/dominio.
+- Falta que Javier haga 2 cosas que solo él puede hacer (GitHub y DNS) — ver Next steps #1 y #2. El código ya está listo y empujado.
 
 ## Next steps
-1. Javier revisa el sitio (abrir `site/index.html` o correr `python3 -m http.server` en `site/`) y da el visto bueno o pide ajustes.
-2. Decidir hosting (GitHub Pages, igual que gvcweb-site/villalobos-site, u otro) y configurar repo privado en GitHub + push, igual que los demás proyectos.
-3. Si se necesita el logo en mayor resolución, pedirlo y reemplazar el actual.
+1. Javier: en github.com/jcansecov/gvcnet-site → Settings → Pages → Source: "Deploy from a branch", Branch: `main`, Folder: `/docs` → Save.
+2. Javier: en el proveedor DNS del dominio gvcnet.mx, agregar los registros que apunten a GitHub Pages (4 registros A en el apex a las IPs de GitHub Pages + 1 registro CNAME en `www` apuntando a `jcansecov.github.io`) — puedo darte los valores exactos cuando los necesites.
+3. Una vez el DNS propague y Javier confirme, volver a Settings → Pages y activar "Enforce HTTPS".
+4. Si se necesita el logo en mayor resolución, pedirlo y reemplazar el actual.
 
 ## Open bugs
 - none known (el bug de menú móvil encontrado durante las pruebas de esta sesión ya se corrigió — ver "Done").
 
 ## Security gates
-- `.env*` ignored: ☑ (en `.gitignore`, aunque este proyecto no tiene secretos) · private remote: ☐ (pendiente crear/conectar repo) · first commit reviewed (staged list + secret sweep): ☐ (pendiente, aún no se ha hecho commit)
+- `.env*` ignored: ☑ (en `.gitignore`, aunque este proyecto no tiene secretos) · private remote: pasó a **público** el 2026-12-02 por decisión explícita de Javier (ver Decisions log) · first commit reviewed (staged list + secret sweep): ☑ (commit `4a67620`, 2026-12-02)
 
 ## Decisions log
 Format: "Chose X over Y because Z. Do not switch to Y unless [condition]."
 - Chose sitio estático (sin framework) over Next.js/otro framework because gvcweb-site ya identificó bugs de hydration con Next.js y Javier prefiere simplicidad. Do not switch unless el sitio necesita backend/dinamismo real.
 - Chose "negocio propio" over "Cerebro Creations (joint)" because Javier confirmó explícitamente que gvcnet.mx es su marca propia, aunque colabore con su hermano en contenido/referencia.
+- Chose repo **público** en GitHub sobre privado (iba contra la regla general de "todo repo de código tiene remoto privado") because Javier lo decidió explícitamente ("lo deje public por que lo vamos a publicar igual que gvcweb") — mismo motivo que gvcweb-site: GitHub Pages gratis no sirve desde repos privados. El sitio es solo contenido de marketing/marca, sin backend ni datos sensibles. Si en el futuro se necesita privado, pasar a Netlify/Vercel/Cloudflare Pages en vez de pagar GitHub Pro.
